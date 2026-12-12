@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>LOMA</title>
+<meta name="claude:search" content="موقع هدية رومانسي بمناسبة رأس السنة 2027 باسم LOMA. يفتح بكلمة سر، وفيه قلوب تتساقط في الخلفية، رسالة حب، عد تنازلي، دباديب، معرض صور، وموسيقى رأس السنة. يشبه بطاقة تهنئة رقمية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap">
+<style>
+:root{--bg1:#2a0a1c;--bg2:#5a1236;--card:rgba(255,255,255,.08);--text:#fff1f6;--pink:#ff7eb3;--red:#ff3d6e;--gold:#ffd9a0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:'Cairo',Tahoma,Arial,sans-serif;color:var(--text);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.h{position:absolute;top:-10%;animation:fall linear forwards;opacity:.85}
+@keyframes fall{to{transform:translateY(115vh) rotate(40deg)}}
+#lock{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,var(--bg1),var(--bg2));transition:opacity .8s}
+#lock.off{opacity:0;pointer-events:none}
+.box{text-align:center;background:var(--card);border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:34px 26px;max-width:380px;width:100%;backdrop-filter:blur(10px);position:relative;z-index:2}
+.box h1{font-size:3rem;margin:.2em 0;letter-spacing:6px;color:var(--pink);font-weight:900}
+.box p{margin:.3em 0 1em;opacity:.85}
+input[type=password]{width:100%;padding:14px;border-radius:14px;border:2px solid var(--pink);background:rgba(0,0,0,.25);color:var(--text);font:inherit;font-size:1.2rem;text-align:center;letter-spacing:4px}
+button.main{margin-top:14px;width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--red),var(--pink));color:#fff;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer}
+.err{color:#ffb3c7;min-height:1.5em;margin-top:8px;font-size:.95rem}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 18px 80px}
+.hero{text-align:center;padding:30px 0 10px}
+.hero .bear{font-size:4.5rem;animation:bob 2.5s ease-in-out infinite;display:inline-block}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-5deg)}}
+.name{font-size:clamp(2.6rem,12vw,4.5rem);font-weight:900;color:var(--pink);margin:.1em 0;text-shadow:0 0 24px rgba(255,61,110,.6)}
+.year{font-size:1.6rem;color:var(--gold);font-weight:700}
+.count{display:flex;gap:10px;justify-content:center;margin:20px 0;direction:ltr}
+.count div{background:var(--card);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px 12px;min-width:68px;text-align:center}
+.count b{display:block;font-size:1.7rem;color:var(--gold)}
+.count span{font-size:.75rem;opacity:.8}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:26px 22px;margin:22px 0;backdrop-filter:blur(8px);line-height:2;font-size:1.1rem;text-align:center}
+.card h2{margin:.2em 0 .6em;color:var(--pink)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}
+.gal label{aspect-ratio:1;border-radius:18px;border:2px dashed rgba(255,126,179,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;font-size:.9rem;background:rgba(0,0,0,.18)}
+.gal label span{font-size:2.2rem}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal input{display:none}
+.bears{font-size:2.2rem;letter-spacing:8px}
+#mus{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;z-index:5;width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--red),var(--pink));color:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 18px rgba(255,61,110,.5)}
+.own{font-size:.85rem;opacity:.8;margin-top:10px;display:block;cursor:pointer;text-decoration:underline}
+.own input{display:none}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+
+<div id="lock">
+  <div class="box" id="box">
+    <div style="font-size:3rem">🧸</div>
+    <h1>LOMA</h1>
+    <p>كل سنه وانتي طيبة يا حبيبة قلبي ❤️<br>اكتبي كلمة السر عشان تفتحي</p>
+    <input type="password" id="pw" placeholder="••••" autocomplete="off">
+    <button class="main" id="go">افتحي الهدية 💝</button>
+    <div class="err" id="err"></div>
+    <small style="opacity:.6">تلميح: السنة الجديدة 🥳</small>
+  </div>
+</div>
+
+<main id="site">
+  <section class="hero">
+    <div class="bear">🧸</div>
+    <div class="name">ᥫ᭡LØMĄ ᥫ᭡</div>
+    <div class="year">🥳 كل سنة وانتي طيبة 2027 🥳</div>
+    <div class="count" id="cd"></div>
+  </section>
+
+  <section class="card">
+    <div>❤️🩷❤️🩷❤️🩷❤️🩷❤️</div>
+    <h2>بمناسبة السنة الجديدة 2027</h2>
+    <p>يا حبيبة قلبي حبيت أقولك كل سنة وانتي معايا وكل سنة وانتي طيبة وبخير يا أحلى بنوتة في الدنيا.</p>
+    <p>بجد السنة دي كانت أحلى بوجودك فيها يا حبيبة قلبي ❤️🥰<br>والسنة الجديدة هتبقى أحلى عشان وجودك فيها ❤️🥰</p>
+    <p>يارب السنة الجديدة تبقى سنة حلوة عليكي، تحققي فيها كل اللي بتحلمي بيه، وتفضلي دايماً مبسوطة وناجحة يارب.</p>
+    <div>❤️🥰❤️🥰❤️🥰❤️🥰❤️🥰❤️</div>
+  </section>
+
+  <section class="card">
+    <div class="bears">🧸❤️🧸❤️🧸</div>
+    <h2>وعد مني ليكي</h2>
+    <p>هفضل جنبك في كل خطوة، وكل سنة هتبقى أحلى من اللي قبلها 🩷</p>
+    <label class="own">🎵 عايزة تضيفي أغنيتك؟ اختاري ملف صوت<input type="file" id="song" accept="audio/*"></label>
+  </section>
+</main>
+
+<button id="mus" title="الموسيقى">🎵</button>
+<audio id="au" loop></audio>
+
+<script>
+var PASS="1594"; // غيّر كلمة السر من هنا
+var $=function(i){return document.getElementById(i)};
+
+// قلوب بتنزل
+var sym=["❤️","🩷","💖","💗","💕"];
+function heart(){
+  var e=document.createElement("div");e.className="h";
+  e.textContent=sym[Math.floor(Math.random()*sym.length)];
+  e.style.left=Math.random()*100+"%";
+  e.style.fontSize=(14+Math.random()*26)+"px";
+  var d=6+Math.random()*7;e.style.animationDuration=d+"s";
+  $("hearts").appendChild(e);
+  setTimeout(function(){e.remove()},d*1000);
+}
+setInterval(heart,350);
+
+// عد تنازلي
+var target=new Date("2027-01-01T00:00:00");
+function tick(){
+  var s=Math.max(0,Math.floor((target-new Date())/1000));
+  var p=[["يوم",86400],["ساعة",3600],["دقيقة",60],["ثانية",1]],h="";
+  p.forEach(function(x){var v=Math.floor(s/x[1]);s-=v*x[1];h+='<div><b>'+v+'</b><span>'+x[0]+'</span></div>'});
+  $("cd").innerHTML=h;
+}
+tick();setInterval(tick,1000);
+
+// موسيقى رأس السنة (لحن مولّد)
+var ctx=null,playing=false,timer=null,useFile=false;
+var mel=[[392,1],[523,1.5],[523,.5],[523,1],[659,1],[587,1.5],[587,.5],[587,1],[659,.5],[587,.5],[523,1],[523,1.5],[659,.5],[784,1],[784,2],[880,1],[784,1.5],[659,.5],[659,1],[523,1],[587,1.5],[659,.5],[587,1],[523,1],[440,1],[440,1],[392,3]];
+function note(f,t,d){
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  o.type="triangle";o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.05);
+}
+function loop(){
+  if(!playing||useFile)return;
+  var t=ctx.currentTime+.1,b=.5;
+  mel.forEach(function(n){note(n[0],t,n[1]*b);t+=n[1]*b});
+  timer=setTimeout(loop,(t-ctx.currentTime)*1000-100);
+}
+function play(){
+  playing=true;$("mus").textContent="🎵";
+  if(useFile){$("au").play().catch(function(){});return}
+  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();loop()}catch(e){}
+}
+function stop(){playing=false;clearTimeout(timer);$("au").pause();$("mus").textContent="🔇"}
+$("mus").onclick=function(){playing?stop():play()};
+$("song").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;
+  stop();useFile=true;$("au").src=URL.createObjectURL(f);play();
+});
+
+// كلمة السر
+function open_(){
+  if($("pw").value.trim().toLowerCase()===PASS.toLowerCase()){
+    $("lock").classList.add("off");play();
+    for(var i=0;i<25;i++)setTimeout(heart,i*80);
+  }else{
+    $("err").textContent="كلمة السر غلط يا قلبي 🥺 جربي تاني";
+    $("box").classList.remove("shake");void $("box").offsetWidth;$("box").classList.add("shake");
+  }
+}
+$("go").onclick=open_;
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")open_()});
+</script>
+</body>
+</html>
